@@ -30,15 +30,21 @@ sudo ln -s "$PWD/rcq/rcq" /usr/local/bin/rcq
 ```
 rcq register --nick alice     # prints your UIN and the 24-word phrase — WRITE IT DOWN
 rcq add 911                   # send a contact request (accept it on the other side)
-rcq send 911 "hello there"    # -> sent v2 devices=2 delivered
-rcq watch                     # live: incoming messages print as they arrive, Ctrl+C to stop
+rcq                           # and you are chatting
 ```
+
+Bare `rcq` is the interactive mode: incoming messages print as they
+arrive, and whatever you type goes to the active contact — `/to <uin>`
+picks one, or whoever writes first is picked for you. Your sends show
+a `✓ delivered` note when the receipt lands. `/contacts` lists,
+`/help` helps, `/quit` (or Ctrl+C) leaves.
 
 `rcq help` brings the command list back any time.
 
 ## Commands
 
 ```
+rcq                                         interactive: live incoming + a prompt that sends
 rcq register [--nick NAME] [--island URL]   create an account
 rcq restore "<24 words>" [--island URL]     restore an account from its phrase
 rcq whoami                                  uin, island, device id
@@ -49,9 +55,10 @@ rcq watch                                   stay connected, print incoming messa
 rcq export                                  history file path and line count
 ```
 
-stdout carries data only; status goes to stderr — pipes and scripts
-welcome. Protocol internals are quiet by default; `RCQ_VERBOSE=1`
-shows them.
+For the subcommands, stdout carries data only; status goes to stderr —
+pipes and scripts welcome. Bare `rcq` on a pipe prints usage instead
+of hanging: the prompt is for people, `send`/`watch` are for scripts.
+Protocol internals are quiet by default; `RCQ_VERBOSE=1` shows them.
 
 ## Where things live
 
