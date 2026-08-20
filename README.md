@@ -1,13 +1,45 @@
 # rcq — the RCQ console client
 
 A terminal client for [RCQ](https://rcq.app): the same end-to-end
-encryption stack as the web and desktop clients (libsignal v=2 with
-sealed sender, multi-device fan-out), driven from a shell. No app
-store, no browser, one file. Runs anywhere Node 22+ runs — a laptop,
-a VPS, a Raspberry Pi.
+encryption as the phone, web and desktop clients (libsignal v=2 with
+sealed sender, per-device fan-out), driven from a shell. No app store,
+no browser, no GUI. Runs anywhere Node 22+ runs — a laptop, a VPS,
+a Raspberry Pi.
+
+The client registers as a **secondary device** of your account: your
+phone keeps the primary slot, and every device receives its own copy
+of every message.
+
+## Install
+
+Download and unpack the [latest release](../../releases/latest):
 
 ```
-rcq register [--nick NAME] [--island URL]   create an account, print UIN + recovery phrase
+curl -sL https://github.com/rcq-messenger/rcq-cli/releases/latest/download/rcq.tar.gz | tar xz
+./rcq/rcq --help
+```
+
+Optional, to make it a real command:
+
+```
+sudo ln -s "$PWD/rcq/rcq" /usr/local/bin/rcq
+```
+
+## First five minutes
+
+```
+rcq register --nick alice     # prints your UIN and the 24-word phrase — WRITE IT DOWN
+rcq add 911                   # send a contact request (accept it on the other side)
+rcq send 911 "hello there"    # -> sent v2 devices=2 delivered
+rcq watch                     # live: incoming messages print as they arrive, Ctrl+C to stop
+```
+
+`rcq help` brings the command list back any time.
+
+## Commands
+
+```
+rcq register [--nick NAME] [--island URL]   create an account
 rcq restore "<24 words>" [--island URL]     restore an account from its phrase
 rcq whoami                                  uin, island, device id
 rcq contacts                                list contacts
@@ -18,24 +50,22 @@ rcq export                                  history file path and line count
 ```
 
 stdout carries data only; status goes to stderr — pipes and scripts
-welcome. State lives in `$RCQ_CLI_HOME` (default `~/.config/rcq`),
-mode 0600. The client always registers as a SECONDARY device of the
-account: your phone keeps the primary slot.
+welcome. Protocol internals are quiet by default; `RCQ_VERBOSE=1`
+shows them.
 
-## Get it
+## Where things live
 
-Download `rcq.tar.gz` from the [latest release](../../releases/latest),
-unpack, run with Node 22+:
-
-```
-tar xzf rcq.tar.gz
-node rcq/rcq.mjs --help
-```
+State (identity, keys, history) sits in `$RCQ_CLI_HOME` (default
+`~/.config/rcq`), file mode 0600. The 24-word phrase IS the account:
+anyone holding it holds the account, and nobody can recover it for
+you. One `rcq` process per state dir — a second one refuses to start
+rather than corrupt the encryption state. A second account is one
+`RCQ_CLI_HOME=/path` away.
 
 ## Build from source
 
-The CLI lives in the web/desktop client repo (one protocol core, three
-clients) — this repo is the distribution point:
+The CLI lives in the web/desktop client repo (one protocol core,
+three clients); this repo is the distribution point:
 
 ```
 git clone https://github.com/rcq-messenger/rcq-desktop
