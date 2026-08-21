@@ -43,22 +43,30 @@ a `✓ delivered` note when the receipt lands. `/contacts` lists,
 
 ## Commands
 
+Start here — the bare command IS the client:
+
 ```
-rcq                                         interactive: live incoming + a prompt that sends
+rcq                                         the conversation: live incoming + a prompt that sends
 rcq register [--nick NAME] [--island URL]   create an account
 rcq restore "<24 words>" [--island URL]     restore an account from its phrase
+```
+
+For scripts and one-shots:
+
+```
 rcq whoami                                  uin, island, device id
 rcq contacts                                list contacts
 rcq add <uin>                               send a contact request
-rcq send <uin> "text"                       drain, send one message, drain, exit
-rcq watch                                   stay connected, print incoming messages
+rcq send <uin> "text"                       one-shot: drain, send, wait for the receipt, exit
+rcq watch                                   read-only stream of incoming messages
 rcq export                                  history file path and line count
 ```
 
 For the subcommands, stdout carries data only; status goes to stderr —
 pipes and scripts welcome. Bare `rcq` on a pipe prints usage instead
 of hanging: the prompt is for people, `send`/`watch` are for scripts.
-Protocol internals are quiet by default; `RCQ_VERBOSE=1` shows them.
+Protocol internals are quiet by default; `RCQ_VERBOSE=1` shows them,
+and `NO_COLOR` strips colour.
 
 ## Where things live
 
