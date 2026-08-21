@@ -60,7 +60,13 @@ rcq add <uin>                               send a contact request
 rcq send <uin> "text"                       one-shot: drain, send, wait for the receipt, exit
 rcq watch                                   read-only stream of incoming messages
 rcq export                                  history file path and line count
+rcq lang [en|ru]                            show or set the language
 ```
+
+The client speaks English and Russian: unset, it follows `LC_ALL`/`LANG`
+(a `ru*` locale answers Russian), and `rcq lang ru` persists the choice in
+the state dir. Data output for scripts (uin numbers, history lines, whoami
+values) stays byte-identical in either language.
 
 For the subcommands, stdout carries data only; status goes to stderr —
 pipes and scripts welcome. Bare `rcq` on a pipe prints usage instead
