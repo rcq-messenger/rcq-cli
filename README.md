@@ -22,7 +22,7 @@ curl -sL https://github.com/rcq-messenger/rcq-cli/releases/latest/download/rcq.t
 Optional, to make it a real command:
 
 ```
-sudo ln -s "$PWD/rcq/rcq" /usr/local/bin/rcq
+sudo ln -sf "$PWD/rcq/rcq" /usr/local/bin/rcq
 ```
 
 ## First five minutes
