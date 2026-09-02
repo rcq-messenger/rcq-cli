@@ -84,7 +84,21 @@ rcq send <uin>|g<id> "text" [--yes]         one-shot: drain, send, wait for the 
 rcq watch [--groups]                        read-only stream of incoming messages
 rcq export                                  history file path and line count
 rcq lang [en|ru]                            show or set the language
+rcq island trust <host[:port]> <fp> [--replace]   pin an island by its certificate fingerprint
+rcq island fingerprint [host]               how an island is trusted, and its address with the fingerprint
+rcq island forget <host[:port]>             drop the pin
 ```
+
+An island without a certificate authority (the installer's fingerprint
+mode, or one reachable only by IP) is trusted by the SHA-256 fingerprint of
+its certificate, like an ssh host key. `--island host:port#fingerprint`, the
+address the operator hands out, pins it before the first connection; an
+island met without one is pinned on first use and the fingerprint is said
+once on stderr; a certificate that later differs is refused, with both
+fingerprints and the `island trust … --replace` line that accepts it, and
+the command does not run. The flagship is only ever trusted through an
+authority. A certificate whose SAN does not name the address, or an expired
+one, cannot be an anchor here even though the phone and desktop apps pin it.
 
 The client speaks English and Russian: unset, it follows `LC_ALL`/`LANG`
 (a `ru*` locale answers Russian), and `rcq lang ru` persists the choice in
